@@ -21,7 +21,7 @@ export function SaveOnline1Screen() {
         <TouchableOpacity style={[styles.card, { backgroundColor: colors.primaryDark }]} onPress={() => { saveStore.term = WINTER_TERM_INDEX; navigate('saveAdd1'); }} accessibilityRole="button">
           <View style={{ flex: 1 }}>
             <Text style={{ color: colors.gold, fontSize: 14, fontWeight: '700' }}>New Year 2027 · Demo</Text>
-            <Text style={{ color: colors.white, fontSize: 29, fontWeight: '800', marginVertical: 6 }}>{WINTER_TERM.ratePercent}% p.a.</Text>
+            <Text style={{ color: colors.white, fontSize: 29, fontWeight: '800', marginVertical: 6 }}>{WINTER_TERM.ratePercent.toFixed(2)}% p.a.</Text>
             <Text style={{ color: colors.ice, fontSize: 12 }}>12 months · From ${WINTER_TERM.minAmount} USD</Text>
             <Text style={{ color: colors.ice, fontSize: 12, marginTop: 6 }}>Simulated offer. No real funds.</Text>
           </View>
