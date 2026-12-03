@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity, ActivityIndicator, StyleSheet } from 'rea
 import { ScreenShell } from '../components/layout';
 import { TopBar } from '../components/ui';
 import { FALLBACK_RATES, fetchInterestRates, type InterestRate } from '../data/interest';
+import { WINTER_TERM, WINTER_TERM_INDEX, saveStore } from '../data/save';
 import { useNavigation } from '../navigation/NavigationContext';
 import { colors } from '../theme';
 
@@ -31,6 +32,9 @@ export function InterestRateScreen() {
     <ScreenShell>
       <TopBar title="Interest rate" variant="white" onBack={() => navigate('search')} />
 
+      <TouchableOpacity style={styles.banner} onPress={() => { saveStore.term = WINTER_TERM_INDEX; navigate('saveAdd1'); }}>
+        <Text style={styles.bannerText}>New Year 2027 · {WINTER_TERM.ratePercent.toFixed(2)}% p.a. · 12 months (demo)</Text>
+      </TouchableOpacity>
       {offline && !loading && (
         <TouchableOpacity style={styles.banner} onPress={load} activeOpacity={0.8}>
           <Text style={styles.bannerText}>Offline data. Tap to refresh</Text>
