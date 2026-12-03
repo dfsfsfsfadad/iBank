@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { ScreenShell } from '../components/layout';
 import { TopBar } from '../components/ui';
 import { useNavigation } from '../navigation/NavigationContext';
+import { WINTER_TERM, WINTER_TERM_INDEX, saveStore } from '../data/save';
 import { colors } from '../theme';
 
 const ITEMS = [
@@ -17,6 +18,15 @@ export function SaveOnline1Screen() {
     <ScreenShell>
       <TopBar title="Save online" variant="white" onBack={() => navigate('home')} />
       <View style={styles.list}>
+        <TouchableOpacity style={[styles.card, { backgroundColor: colors.primaryDark }]} onPress={() => { saveStore.term = WINTER_TERM_INDEX; navigate('saveAdd1'); }} accessibilityRole="button">
+          <View style={{ flex: 1 }}>
+            <Text style={{ color: colors.gold, fontSize: 14, fontWeight: '700' }}>New Year 2027 · Demo</Text>
+            <Text style={{ color: colors.white, fontSize: 29, fontWeight: '800', marginVertical: 6 }}>{WINTER_TERM.ratePercent}% p.a.</Text>
+            <Text style={{ color: colors.ice, fontSize: 12 }}>12 months · From ${WINTER_TERM.minAmount} USD</Text>
+            <Text style={{ color: colors.ice, fontSize: 12, marginTop: 6 }}>Simulated offer. No real funds.</Text>
+          </View>
+          <Ionicons name="gift-outline" size={36} color={colors.gold} />
+        </TouchableOpacity>
         {ITEMS.map(it => (
           <TouchableOpacity key={it.route} style={styles.card} activeOpacity={0.8} onPress={() => navigate(it.route)}>
             <View style={{ flex: 1 }}>
