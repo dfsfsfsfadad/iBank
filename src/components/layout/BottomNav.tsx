@@ -37,10 +37,10 @@ export function BottomNav({ active, onChange }: { active: NavTab; onChange: (t: 
 }
 
 const styles = StyleSheet.create({
-  nav: { flexDirection: 'row', alignItems: 'center', minHeight: 64, backgroundColor: colors.white, borderTopWidth: 1, borderTopColor: colors.border, paddingHorizontal: 8, paddingVertical: 8, width: '100%', maxWidth: 640, alignSelf: 'center' },
+  nav: { flexDirection: 'row', alignItems: 'center', minHeight: 64, backgroundColor: colors.white, borderTopWidth: 1, borderTopColor: colors.gold, paddingHorizontal: 8, paddingVertical: 8, width: '100%', maxWidth: 640, alignSelf: 'center' },
   item: { flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   activeItem: { flex: 1.5 },
   compactPill: { paddingHorizontal: 16 },
-  pill: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.primary, maxWidth: '100%', paddingHorizontal: 12, paddingVertical: 10, borderRadius: radius.pill },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.primary, borderWidth: 1, borderColor: colors.gold, maxWidth: '100%', paddingHorizontal: 12, paddingVertical: 10, borderRadius: radius.pill },
   pillText: { flexShrink: 1, color: colors.white, fontSize: 13, fontWeight: '700' },
 });
