@@ -45,7 +45,7 @@ export function HomeScreen() {
         <LinearGradient colors={[colors.primary, colors.primaryDark]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.header, { paddingHorizontal: horizontal }]}>
           <View style={styles.headerTop}>
             <View style={styles.avatar}><Ionicons name="person" size={20} color={colors.white} /></View>
-            <View style={{ flex: 1, marginLeft: 12 }}><Text style={styles.hi}>Hi, John Smith</Text></View>
+            <View style={{ flex: 1, marginLeft: 12 }}><Text style={styles.hi}>Hi, John Smith</Text><Text style={styles.season}>Happy New Year 2027!</Text></View>
             <TouchableOpacity style={styles.iconBtn}>
               <Ionicons name="notifications-outline" size={20} color={colors.white} />
               <View style={styles.badge} />
@@ -54,9 +54,10 @@ export function HomeScreen() {
 
           <View style={[styles.visaWrap, { marginTop: compact ? 14 : 20 }]}>
             <View style={styles.visaUnder} />
-            <LinearGradient colors={['#1B1464', '#2B2FB8']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.visa, { padding: compact ? 15 : 20 }]}>
+            <LinearGradient colors={[colors.winterNavy, colors.winterTeal]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.visa, { padding: compact ? 15 : 20 }]}>
               <View style={styles.circleBig} />
               <View style={styles.circleSmall} />
+              <View pointerEvents="none" style={styles.cardSnow}><Ionicons name="snow-outline" size={36} color={colors.ice} /><Ionicons name="sparkles" size={18} color={colors.gold} /></View>
               <Text style={styles.visaName}>John Smith</Text>
               <Text style={styles.visaTier}>Amazon Platinum</Text>
               <Text style={styles.visaNum}>4750   ••••   ••••   9018</Text>
@@ -68,6 +69,11 @@ export function HomeScreen() {
           </View>
         </LinearGradient>
         <View style={[styles.body, { paddingHorizontal: horizontal, paddingTop: compact ? 18 : 26 }]}>
+        <View style={styles.holidayBanner}>
+          <Ionicons name="gift-outline" size={26} color={colors.primary} />
+          <View style={{ flex: 1 }}><Text style={styles.holidayTitle}>Winter Edition</Text><Text style={styles.holidaySub}>A bright new year with iBank</Text></View>
+          <Ionicons name="snow-outline" size={20} color={colors.blue} />
+        </View>
         <View style={styles.grid}>
           {homeActions.map(a => (
             <TouchableOpacity key={a.id} style={[styles.item, { marginBottom: compact ? 16 : 24 }]} accessibilityRole="button" accessibilityLabel={a.label.replace(/\n/g, ' ')} activeOpacity={0.7} onPress={() => onAction(a.id)}>
@@ -98,10 +104,15 @@ const styles = StyleSheet.create({
   iconBtn: { width: 44, height: 44, borderRadius: 10, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center', marginLeft: 8 },
   badge: { position: 'absolute', top: 6, right: 7, width: 8, height: 8, borderRadius: 999, backgroundColor: colors.red },
   visaWrap: { width: '100%', paddingBottom: 8 },
-  visaUnder: { position: 'absolute', left: 14, right: 14, bottom: 0, height: 40, borderRadius: 16, backgroundColor: '#F0506E' },
-  visa: { borderRadius: radius.card, minHeight: 168, overflow: 'hidden', shadowColor: '#2A2350', shadowOpacity: 0.18, shadowRadius: 18, shadowOffset: { width: 0, height: 10 }, elevation: 8 },
-  circleBig: { position: 'absolute', top: -50, right: -30, width: 170, height: 170, borderRadius: 999, backgroundColor: 'rgba(59,130,246,0.85)' },
-  circleSmall: { position: 'absolute', bottom: -30, right: 40, width: 90, height: 90, borderRadius: 999, backgroundColor: 'rgba(147,197,253,0.35)' },
+  visaUnder: { position: 'absolute', left: 14, right: 14, bottom: 0, height: 40, borderRadius: 16, backgroundColor: colors.gold },
+  visa: { borderRadius: radius.card, minHeight: 168, overflow: 'hidden', shadowColor: colors.winterNavy, shadowOpacity: 0.18, shadowRadius: 18, shadowOffset: { width: 0, height: 10 }, elevation: 8 },
+  circleBig: { position: 'absolute', top: -50, right: -30, width: 170, height: 170, borderRadius: 999, backgroundColor: 'rgba(128,210,222,0.20)' },
+  circleSmall: { position: 'absolute', bottom: -30, right: 40, width: 90, height: 90, borderRadius: 999, backgroundColor: 'rgba(231,188,104,0.20)' },
+  season: { color: colors.ice, fontSize: 12, marginTop: 3, fontWeight: '600' },
+  cardSnow: { position: 'absolute', top: 16, right: 16, flexDirection: 'row', gap: 4, alignItems: 'center', opacity: 0.48 },
+  holidayBanner: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, marginBottom: 20, borderRadius: 16, backgroundColor: colors.lavender, borderWidth: 1, borderColor: colors.border },
+  holidayTitle: { color: colors.primaryDark, fontSize: 15, fontWeight: '800' },
+  holidaySub: { color: colors.textSub, fontSize: 12, marginTop: 3 },
   visaName: { color: colors.white, fontSize: 18, fontWeight: '800' },
   visaTier: { color: 'rgba(255,255,255,0.8)', fontSize: 12, marginTop: 8 },
   visaNum: { color: colors.white, fontSize: 14, fontWeight: '600', letterSpacing: 1, marginTop: 8 },
