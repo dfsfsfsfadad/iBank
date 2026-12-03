@@ -1,9 +1,9 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, Alert } from 'react-native';
 import { ScreenShell } from '../components/layout';
 import { TopBar, Card, ReadField, PrimaryButton } from '../components/ui';
 import { PiggyIllustration } from '../components/illustrations';
-import { DEPOSIT_TERMS, saveStore } from '../data/save';
+import { DEPOSIT_TERMS, estimateInterest, openDemoDeposit, saveStore } from '../data/save';
 import { useNavigation } from '../navigation/NavigationContext';
 import { colors } from '../theme';
 
@@ -16,7 +16,10 @@ export function SaveAdd2Screen() {
     <ScreenShell
       keyboard={
         <View style={styles.dock}>
-          <PrimaryButton label="Verify" onPress={() => navigate('saveSuccess')} />
+          <PrimaryButton label="Confirm demo deposit" active={!!term} onPress={() => {
+            if (openDemoDeposit()) navigate('saveSuccess');
+            else Alert.alert('Demo deposit', 'Check your deposit details.');
+          }} />
         </View>
       }
     >
@@ -26,7 +29,9 @@ export function SaveAdd2Screen() {
         <ReadField label="Account" value={saveStore.account ?? ''} />
         <ReadField label="Time deposit" value={term ? `${term.months} months` : ''} />
         <ReadField label="Amount" value={`$ ${saveStore.amount}`} />
-        <Text style={styles.hint}>Interest rate {rate} / {term?.months} months</Text>
+        <Text style={styles.hint}>Annual interest rate: {rate}</Text>
+        {term && <ReadField label="Estimated simple interest" value={`$ ${estimateInterest(Number(saveStore.amount), term).toFixed(2)}`} />}
+        <Text style={styles.hint}>Demo only. No real funds are transferred.</Text>
       </Card>
     </ScreenShell>
   );
