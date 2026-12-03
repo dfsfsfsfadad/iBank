@@ -2,8 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import { AccessibilityInfo, Animated, AppState, Easing, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-// A short snowfall every two minutes while the app is in the foreground.
-const SNOW_INTERVAL_MS = 120_000;
+// A short snowfall every 30 seconds while the app is in the foreground.
+const SNOW_INTERVAL_MS = 30_000;
 const SNOW_DURATION_MS = 10_000;
 
 const flakes = Array.from({ length: 52 }, (_, i) => ({
