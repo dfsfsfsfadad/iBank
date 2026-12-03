@@ -5,9 +5,28 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "splash": { "backgroundColor": "#126653" },
+    "splash": {
+      "backgroundColor": "#126653"
+    },
     "plugins": [
-      ["expo-location", { "locationWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location to show nearby bank branches." }]
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location to show nearby bank branches."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow iBank to verify your identity with Face ID."
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": "Allow iBank to unlock your saved session using Face ID."
+        }
+      ]
     ]
   }
 }
