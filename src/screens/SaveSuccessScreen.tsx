@@ -22,8 +22,8 @@ export function SaveSuccessScreen() {
       <TopBar title="Add" variant="white" onBack={done} />
       <View style={styles.body}>
         <PiggyIllustration />
-        <Text style={styles.title}>Save online successfully!</Text>
-        <Text style={styles.text}>{'Congratulations!\nYou have save money online successfully!'}</Text>
+        <Text style={styles.title}>Demo deposit created</Text>
+        <Text style={styles.text}>{'Your simulated deposit is ready.\nNo real funds were transferred.'}</Text>
         <PrimaryButton label="Confirm" onPress={done} />
       </View>
     </ScreenShell>
