@@ -119,5 +119,5 @@ export function WinterDecor() {
 }
 
 const styles = StyleSheet.create({
-  overlay: { ...StyleSheet.absoluteFillObject, overflow: 'hidden' },
+  overlay: { ...StyleSheet.absoluteFill, overflow: 'hidden' },
 });
