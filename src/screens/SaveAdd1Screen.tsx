@@ -55,7 +55,7 @@ export function SaveAdd1Screen() {
           <View style={styles.promo}>
             <Text style={styles.promoTitle}>New Year 2027 · Demo deposit</Text>
             <Text style={styles.promoText}>{WINTER_TERM.ratePercent}% per year · 12 months</Text>
-            <Text style={styles.promoText}>Standard {WINTER_TERM.baseRate}% + {WINTER_TERM.ratePercent - WINTER_TERM.baseRate} percentage points</Text>
+            <Text style={styles.promoText}>Standard {WINTER_TERM.baseRate}% + {(WINTER_TERM.ratePercent - WINTER_TERM.baseRate).toFixed(2)} percentage points</Text>
             {Number.isFinite(num) && num >= WINTER_TERM.minAmount && <Text style={styles.promoText}>Estimated simple interest: ${estimateInterest(num, DEPOSIT_TERMS[term]).toFixed(2)} USD</Text>}
             <Text style={styles.promoText}>Simulation only. No real funds or payouts.</Text>
           </View>
