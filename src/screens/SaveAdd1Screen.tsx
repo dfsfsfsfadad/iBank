@@ -5,7 +5,7 @@ import { TopBar, Card, PickField, PickerModal, Field, PrimaryButton } from '../c
 import { PiggyIllustration } from '../components/illustrations';
 import { DepositTermModal } from '../components/save/DepositTermModal';
 import { ACCOUNTS } from '../components/transfer/TransferForm';
-import { DEPOSIT_TERMS, saveStore } from '../data/save';
+import { DEPOSIT_TERMS, estimateInterest, saveStore, WINTER_TERM } from '../data/save';
 import { useNavigation } from '../navigation/NavigationContext';
 import { colors } from '../theme';
 
@@ -17,13 +17,13 @@ export function SaveAdd1Screen() {
   const [termOpen, setTermOpen] = useState(false);
   const [amount, setAmount] = useState(saveStore.amount);
 
-  const num = parseInt(amount.replace(/\D/g, ''), 10) || 0;
-  const active = acc !== null && term !== null && num >= 1000;
+  const num = Number(amount);
+  const active = acc !== null && term !== null && Number.isFinite(num) && num >= WINTER_TERM.minAmount && /^\d+(\.\d{1,2})?$/.test(amount);
 
   const verify = () => {
     saveStore.account = ACCOUNTS[acc!].label;
     saveStore.term = term;
-    saveStore.amount = amount;
+    saveStore.amount = String(num);
     navigate('saveAdd2');
   };
 
@@ -51,6 +51,15 @@ export function SaveAdd1Screen() {
           onPress={() => setTermOpen(true)}
         />
         <Field value={amount} onChangeText={setAmount} placeholder="Amount (At least $1000)" keyboardType="numeric" />
+        {term !== null && DEPOSIT_TERMS[term]?.promo && (
+          <View style={styles.promo}>
+            <Text style={styles.promoTitle}>New Year 2027 · Demo deposit</Text>
+            <Text style={styles.promoText}>{WINTER_TERM.ratePercent}% per year · 12 months</Text>
+            <Text style={styles.promoText}>Standard {WINTER_TERM.baseRate}% + {WINTER_TERM.ratePercent - WINTER_TERM.baseRate} percentage points</Text>
+            {Number.isFinite(num) && num >= WINTER_TERM.minAmount && <Text style={styles.promoText}>Estimated simple interest: ${estimateInterest(num, DEPOSIT_TERMS[term]).toFixed(2)} USD</Text>}
+            <Text style={styles.promoText}>Simulation only. No real funds or payouts.</Text>
+          </View>
+        )}
       </Card>
 
       <PickerModal
@@ -73,5 +82,8 @@ export function SaveAdd1Screen() {
 }
 
 const styles = StyleSheet.create({
+  promo: { backgroundColor: colors.lavender, padding: 14, borderRadius: 12, gap: 5 },
+  promoTitle: { fontWeight: '800', color: colors.primaryDark, fontSize: 14 },
+  promoText: { color: colors.text, fontSize: 12 },
   dock: { paddingHorizontal: 24, paddingTop: 8, paddingBottom: 20, backgroundColor: colors.bg },
 });
