@@ -9,11 +9,13 @@ export function Card({ children }: { children: React.ReactNode }) {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.white,
+    borderWidth: 1,
+    borderColor: colors.border,
     borderRadius: radius.card,
     padding: 16,
     marginHorizontal: 24,
     marginTop: 18,
-    shadowColor: '#2A2350',
+    shadowColor: colors.winterNavy,
     shadowOpacity: 0.08,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 4 },
