@@ -1,6 +1,10 @@
+import { Platform } from 'react-native';
+import * as SecureStore from 'expo-secure-store';
 import { authStore } from './auth';
 
 export const WINTER_RATE_CAP = 20;
+export const WINTER_RATE_MIN = 15;
+const RATE_KEY = 'ibank.winter2027.demo.rate.v1';
 export const WINTER_TERM = { months: 12, baseRate: 5, ratePercent: Math.min(18, WINTER_RATE_CAP), minAmount: 1000 };
 export const WINTER_LABEL = 'New Year 2027';
 
@@ -15,6 +19,38 @@ export const DEPOSIT_TERMS: DepositTerm[] = [
 ];
 
 export const WINTER_TERM_INDEX = DEPOSIT_TERMS.findIndex(t => t.promo);
+
+let rateInitialization: Promise<void> | undefined;
+function applyWinterRate(rate: number) {
+  WINTER_TERM.ratePercent = rate;
+  const term = DEPOSIT_TERMS[WINTER_TERM_INDEX];
+  term.rate = rate.toFixed(2) + '%';
+  term.label = `New Year • 12 months • ${term.rate} p.a. (demo)`;
+}
+export function initializeWinterRate(): Promise<void> {
+  if (rateInitialization) return rateInitialization;
+  rateInitialization = (async () => {
+    try {
+      if (Platform.OS !== 'ios' && Platform.OS !== 'android') return;
+      if (!await SecureStore.isAvailableAsync()) return;
+      const raw = await SecureStore.getItemAsync(RATE_KEY);
+      const stored = raw === null ? NaN : Number(raw);
+      if (Number.isFinite(stored) && stored >= WINTER_RATE_MIN && stored <= WINTER_RATE_CAP) {
+        applyWinterRate(Math.round(stored * 100) / 100);
+        return;
+      }
+      // Random demo rate per installation; no device identifiers collected.
+      const min = WINTER_RATE_MIN * 100;
+      const max = WINTER_RATE_CAP * 100;
+      const rate = (min + Math.floor(Math.random() * (max - min + 1))) / 100;
+      await SecureStore.setItemAsync(RATE_KEY, rate.toFixed(2));
+      applyWinterRate(rate);
+    } catch {
+      // Keep the default 18% demo rate if local storage is unavailable.
+    }
+  })();
+  return rateInitialization;
+}
 
 export const SAVINGS_ACCOUNTS = [
   { id: 'a1', account: '1900 8988 5456', from: '02/11/2018', to: '02/11/2020', term: '12 months', rate: '5%' },
