@@ -75,8 +75,8 @@ export function HomeScreen() {
             <Ionicons name="gift-outline" size={28} color={colors.gold} />
             <View style={{ flex: 1 }}>
               <Text style={styles.holidayTitle}>New Year 2027</Text>
-              <Text style={styles.holidayRate}>{WINTER_TERM.ratePercent}% p.a.</Text>
-              <Text style={styles.holidaySub}>12-month demo deposit · Learn more</Text>
+              <Text style={styles.holidayRate}>{WINTER_TERM.ratePercent.toFixed(2)}% p.a.</Text>
+              <Text style={styles.holidaySub}>Your device offer · 12-month demo deposit</Text>
             </View>
             <Ionicons name="chevron-forward" size={20} color={colors.ice} />
           </LinearGradient>
