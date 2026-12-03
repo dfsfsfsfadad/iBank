@@ -3,6 +3,7 @@ import { View, Text, ScrollView, TouchableOpacity, StatusBar, StyleSheet, useWin
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
+import { WINTER_TERM, WINTER_TERM_INDEX, saveStore } from '../data/save';
 import { homeActions } from '../data/homeActions';
 import { useNavigation } from '../navigation/NavigationContext';
 import { colors, radius } from '../theme';
@@ -69,11 +70,17 @@ export function HomeScreen() {
           </View>
         </LinearGradient>
         <View style={[styles.body, { paddingHorizontal: horizontal, paddingTop: compact ? 18 : 26 }]}>
-        <View style={styles.holidayBanner}>
-          <Ionicons name="gift-outline" size={26} color={colors.primary} />
-          <View style={{ flex: 1 }}><Text style={styles.holidayTitle}>Winter Edition</Text><Text style={styles.holidaySub}>A bright new year with iBank</Text></View>
-          <Ionicons name="snow-outline" size={20} color={colors.blue} />
-        </View>
+        <TouchableOpacity accessibilityRole="button" activeOpacity={0.85} onPress={() => { saveStore.term = WINTER_TERM_INDEX; navigate('saveAdd1'); }}>
+          <LinearGradient colors={[colors.primaryDark, colors.primary]} style={styles.holidayBanner}>
+            <Ionicons name="gift-outline" size={28} color={colors.gold} />
+            <View style={{ flex: 1 }}>
+              <Text style={styles.holidayTitle}>New Year 2027</Text>
+              <Text style={styles.holidayRate}>{WINTER_TERM.ratePercent}% p.a.</Text>
+              <Text style={styles.holidaySub}>12-month demo deposit · Learn more</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={colors.ice} />
+          </LinearGradient>
+        </TouchableOpacity>
         <View style={styles.grid}>
           {homeActions.map(a => (
             <TouchableOpacity key={a.id} style={[styles.item, { marginBottom: compact ? 16 : 24 }]} accessibilityRole="button" accessibilityLabel={a.label.replace(/\n/g, ' ')} activeOpacity={0.7} onPress={() => onAction(a.id)}>
@@ -110,9 +117,10 @@ const styles = StyleSheet.create({
   circleSmall: { position: 'absolute', bottom: -30, right: 40, width: 90, height: 90, borderRadius: 999, backgroundColor: 'rgba(231,188,104,0.20)' },
   season: { color: colors.ice, fontSize: 12, marginTop: 3, fontWeight: '600' },
   cardSnow: { position: 'absolute', top: 16, right: 16, flexDirection: 'row', gap: 4, alignItems: 'center', opacity: 0.48 },
-  holidayBanner: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, marginBottom: 20, borderRadius: 16, backgroundColor: colors.lavender, borderWidth: 1, borderColor: colors.border },
-  holidayTitle: { color: colors.primaryDark, fontSize: 15, fontWeight: '800' },
-  holidaySub: { color: colors.textSub, fontSize: 12, marginTop: 3 },
+  holidayBanner: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, marginBottom: 20, borderRadius: 16, backgroundColor: colors.lavender, borderWidth: 1, borderColor: colors.gold },
+  holidayTitle: { color: colors.white, fontSize: 15, fontWeight: '800' },
+  holidayRate: { color: colors.gold, fontSize: 25, fontWeight: '800', marginTop: 4 },
+  holidaySub: { color: colors.ice, fontSize: 12, marginTop: 3 },
   visaName: { color: colors.white, fontSize: 18, fontWeight: '800' },
   visaTier: { color: 'rgba(255,255,255,0.8)', fontSize: 12, marginTop: 8 },
   visaNum: { color: colors.white, fontSize: 14, fontWeight: '600', letterSpacing: 1, marginTop: 8 },
