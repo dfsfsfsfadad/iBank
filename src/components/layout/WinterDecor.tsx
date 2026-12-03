@@ -1,18 +1,16 @@
 import React, { useEffect, useRef } from 'react';
-import { AccessibilityInfo, Animated, AppState, Easing, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, Animated, AppState, Easing, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors } from '../../theme';
 
 // A short snowfall every two minutes while the app is in the foreground.
 const SNOW_INTERVAL_MS = 120_000;
 const SNOW_DURATION_MS = 10_000;
 
-const flakes = Array.from({ length: 28 }, (_, i) => ({
+const flakes = Array.from({ length: 52 }, (_, i) => ({
   x: ((i * 37 + 9) % 97 + 1) / 100,
-  size: 10 + (i * 7) % 13,
+  size: 2 + (i * 7) % 4,
   start: ((i * 17) % 31) / 100,
   drift: (i % 2 === 0 ? 1 : -1) * (12 + (i * 9) % 28),
-  color: i % 5 === 0 ? colors.gold : i % 2 === 0 ? colors.ice : colors.blue,
 }));
 
 export function WinterDecor() {
@@ -98,21 +96,22 @@ export function WinterDecor() {
         return (
           <Animated.View key={i} style={{
             position: 'absolute',
+            width: flake.size,
+            height: flake.size,
+            borderRadius: flake.size / 2,
+            backgroundColor: '#FFFFFF',
             left: Math.max(0, Math.min(width - flake.size, width * flake.x - flake.size / 2)),
             top: insets.top - flake.size - 8,
             opacity: progress.interpolate({
               inputRange: [start, start + 0.05, end - 0.08, end],
-              outputRange: [0, 0.78, 0.78, 0],
+              outputRange: [0, 0.9, 0.9, 0],
               extrapolate: 'clamp',
             }),
             transform: [
               { translateY: progress.interpolate({ inputRange: travel, outputRange: [0, usableHeight + flake.size * 2 + 8], extrapolate: 'clamp' }) },
               { translateX: progress.interpolate({ inputRange: travel, outputRange: [0, flake.drift], extrapolate: 'clamp' }) },
-              { rotate: progress.interpolate({ inputRange: travel, outputRange: ['0deg', i % 2 ? '160deg' : '-160deg'], extrapolate: 'clamp' }) },
             ],
-          }}>
-            <Text allowFontScaling={false} style={[styles.flake, { color: flake.color, fontSize: flake.size }]}>❄</Text>
-          </Animated.View>
+          }} />
         );
       })}
     </View>
@@ -121,5 +120,4 @@ export function WinterDecor() {
 
 const styles = StyleSheet.create({
   overlay: { ...StyleSheet.absoluteFillObject, overflow: 'hidden' },
-  flake: { textShadowColor: 'rgba(18,54,74,0.35)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2 },
 });
