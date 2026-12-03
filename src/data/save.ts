@@ -1,10 +1,20 @@
-export const DEPOSIT_TERMS = [
+import { authStore } from './auth';
+
+export const WINTER_RATE_CAP = 20;
+export const WINTER_TERM = { months: 12, baseRate: 5, ratePercent: Math.min(18, WINTER_RATE_CAP), minAmount: 1000 };
+export const WINTER_LABEL = 'New Year 2027';
+
+type DepositTerm = { label: string; months: number; rate: string; promo?: boolean };
+export const DEPOSIT_TERMS: DepositTerm[] = [
   { label: '3 months (interest rate 4%)', months: 3, rate: '4%' },
   { label: '6 months (interest rate 4.5%)', months: 6, rate: '4.5%' },
   { label: '12 months (interest rate 5%)', months: 12, rate: '5%' },
   { label: '16 months (interest rate 5.5%)', months: 16, rate: '5.5%' },
   { label: '24 months (interest rate 6%)', months: 24, rate: '6%' },
+  { label: `New Year • 12 months • ${WINTER_TERM.ratePercent}% p.a. (demo)`, months: WINTER_TERM.months, rate: `${WINTER_TERM.ratePercent}%`, promo: true },
 ];
+
+export const WINTER_TERM_INDEX = DEPOSIT_TERMS.findIndex(t => t.promo);
 
 export const SAVINGS_ACCOUNTS = [
   { id: 'a1', account: '1900 8988 5456', from: '02/11/2018', to: '02/11/2020', term: '12 months', rate: '5%' },
@@ -16,3 +26,30 @@ export const SAVINGS_ACCOUNTS = [
 export const saveStore: { account: string | null; term: number | null; amount: string } = {
   account: null, term: null, amount: '',
 };
+
+// Demo deposits only; no transfer of funds or interest accrual.
+type DemoDeposit = (typeof SAVINGS_ACCOUNTS)[number] & { owner: string; amount: number; promo: boolean };
+const demoDeposits: DemoDeposit[] = [];
+export function listDemoDeposits() {
+  return demoDeposits.filter(d => d.owner === authStore.email);
+}
+
+export function estimateInterest(amount: number, term: DepositTerm) {
+  return amount * parseFloat(term.rate) / 100 * term.months / 12;
+}
+
+export function openDemoDeposit() {
+  const term = saveStore.term === null ? undefined : DEPOSIT_TERMS[saveStore.term];
+  const amount = Number(saveStore.amount);
+  if (!authStore.token || !authStore.email || !term || !saveStore.account || !Number.isFinite(amount) || amount < WINTER_TERM.minAmount || parseFloat(term.rate) > WINTER_RATE_CAP) return false;
+  const now = new Date();
+  const end = new Date(now);
+  const day = end.getDate();
+  end.setDate(1);
+  end.setMonth(end.getMonth() + term.months);
+  const last = new Date(end.getFullYear(), end.getMonth() + 1, 0).getDate();
+  end.setDate(Math.min(day, last));
+  const fmt = (d: Date) => d.toISOString().slice(0, 10);
+  demoDeposits.unshift({ id: 'demo-' + Date.now(), owner: authStore.email, account: saveStore.account, from: fmt(now), to: fmt(end), term: `${term.months} months`, rate: term.rate, amount, promo: !!term.promo });
+  return true;
+}
