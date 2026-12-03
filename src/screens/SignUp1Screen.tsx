@@ -3,7 +3,8 @@ import { View, Text, TouchableOpacity, Alert, StyleSheet } from 'react-native';
 import { ScreenShell } from '../components/layout';
 import { TopBar, Field, Checkbox, PrimaryButton } from '../components/ui';
 import { PhoneIllustration } from '../components/illustrations';
-import { register } from '../data/auth';
+import { clearSession, register } from '../data/auth';
+import { discardOtherAccount } from '../data/biometrics';
 import { useNavigation } from '../navigation/NavigationContext';
 import { colors } from '../theme';
 
@@ -21,8 +22,10 @@ export function SignUp1Screen() {
     setLoading(true);
     try {
       await register(name.trim(), inp.trim(), pass);
+      await discardOtherAccount();
       navigate('signup2');
     } catch (e) {
+      clearSession();
       Alert.alert('Тіркелу қатесі', e instanceof Error ? e.message : 'Белгісіз қате');
     } finally {
       setLoading(false);
